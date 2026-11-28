@@ -1,0 +1,5 @@
+Gate Rush web build: third-party files
+- three.js r128 (vendor/three.min.js): MIT, see three.js-MIT.txt
+- Oxanium, Chakra Petch (fonts/*.woff2, Latin subsets, unmodified): SIL Open Font License 1.1, see OFL.txt
+- Character models (characters/characters.js): made for this game in Blender; no third-party content.
+- Built-in sounds are synthesised in the browser at play time (no files).
