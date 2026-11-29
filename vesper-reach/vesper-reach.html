@@ -1,0 +1,75 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vesper Reach</title>
+<meta name="description" content="Five nights on a colony ridge: a first-person sniper horror game. Hold both relays until dawn so 120 evacuees get through.">
+<link rel="icon" href="store/icon.svg" type="image/svg+xml">
+<!-- 25 Nov 2026: the Google Fonts request was removed so the game makes no network calls (privacy, offline play).
+     The font stacks below fall back to system fonts. To restore the exact look, bundle Chakra Petch and Space Mono (both OFL) locally. -->
+<style>
+/* Layout: one full-bleed canvas world with a centred HTML card for briefings, shop and endings. */
+:root{--ink:#04060b;--haze:#0a1120;--line:#25364f;--text:#dbe5f2;--dim:#8da0bb;--amber:#ffb347;--violet:#c58bff;--steel:#7fd3ff;--red:#ff6b5e;color-scheme:dark}
+html,body{height:100%;margin:0}
+body{background:var(--ink);color:var(--text);font-family:'Chakra Petch',system-ui,sans-serif;overflow:hidden}
+#stage{position:relative;width:100%;height:100%;overflow:hidden}
+#gl,#hud{position:absolute;inset:0;width:100%;height:100%;display:block}#gl{cursor:crosshair;touch-action:none}#hud{pointer-events:none}#stage{cursor:crosshair}
+#ui{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:16px max(16px,env(safe-area-inset-right,0px)) 16px max(16px,env(safe-area-inset-left,0px));background:radial-gradient(ellipse at center,rgba(3,5,10,.35),rgba(3,5,10,.82))}
+.card{position:relative;max-width:680px;width:100%;max-height:100%;overflow:auto;box-sizing:border-box;background:rgba(7,12,22,.86);border:1px solid var(--line);padding:30px 32px;backdrop-filter:blur(6px)}
+.card::before,.card::after{content:"";position:absolute;width:18px;height:18px;border:2px solid var(--amber)}
+.card::before{top:-1px;left:-1px;border-right:0;border-bottom:0}
+.card::after{bottom:-1px;right:-1px;border-left:0;border-top:0}
+.eyebrow{font-family:'Space Mono',monospace;font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--amber);margin:0 0 10px}
+h1{font-size:clamp(40px,9vw,76px);line-height:.95;letter-spacing:.06em;margin:0 0 14px;text-transform:uppercase;font-weight:700;text-wrap:balance}
+h1 span{color:var(--amber)}
+h2{font-size:clamp(26px,5vw,38px);margin:0 0 12px;text-transform:uppercase;letter-spacing:.05em;text-wrap:balance}
+p{line-height:1.55;margin:0 0 14px;color:var(--text);font-size:16px}
+p.dim{color:var(--dim);font-size:14px}
+.cast{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin:16px 0}
+.cast div{border-left:3px solid var(--line);padding:2px 0 2px 10px;font-size:14px;line-height:1.4;color:var(--dim)}
+.cast b{display:block;color:var(--text);font-size:13px;letter-spacing:.12em;text-transform:uppercase}
+.cast .h{border-color:var(--amber)}.cast .r{border-color:var(--steel)}.cast .a{border-color:var(--violet)}
+.keys{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:6px 18px;margin:0 0 18px;font-size:14px;color:var(--dim)}
+kbd{font-family:'Space Mono',monospace;font-size:12px;border:1px solid var(--line);padding:1px 6px;color:var(--text);background:#0e1a2e;margin-right:6px;white-space:nowrap}
+.btn{font:700 15px 'Chakra Petch',sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--ink);background:var(--amber);border:0;padding:13px 22px;cursor:pointer}
+.btn:hover{background:#ffc874}
+.btn.ghost{background:transparent;color:var(--amber);border:1px solid var(--amber)}
+.btn.ghost:hover{background:rgba(255,179,71,.12)}
+.btn:focus-visible{outline:2px solid var(--steel);outline-offset:3px}
+.btn[disabled]{opacity:.35;cursor:not-allowed}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+.shop{display:grid;gap:8px;margin:14px 0}
+.item{display:flex;gap:12px;align-items:center;justify-content:space-between;border:1px solid var(--line);padding:10px 12px;background:rgba(14,26,46,.5)}
+.item div{min-width:0;font-size:14px;color:var(--dim);line-height:1.35}
+.item b{display:block;color:var(--text);font-size:15px}
+.stats{display:flex;flex-wrap:wrap;gap:8px 22px;font-family:'Space Mono',monospace;font-size:13px;color:var(--dim);margin:0 0 16px}
+.stats b{color:var(--amber);font-weight:700}
+[hidden]{display:none!important}
+.goal{border:1px solid var(--line);border-left:3px solid var(--amber);background:rgba(14,26,46,.6);padding:12px 16px;margin:0 0 16px}.goal p{margin:0}.goal .eyebrow{margin-bottom:6px}.goal b{color:var(--amber)}
+.notice{border:1px solid var(--amber);padding:8px 12px;color:var(--amber);font-size:14px}
+.aud{border:1px solid var(--line);padding:10px 12px;margin:0 0 12px;display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center}.aud legend{font:12px 'Space Mono',monospace;letter-spacing:.15em;text-transform:uppercase;color:var(--amber);padding:0 6px}
+.aud label{font-size:14px;color:var(--text)}.aud input[type=range]{flex:1 1 160px;min-width:130px;accent-color:var(--amber);height:28px}.aud .dim{flex-basis:100%;margin:0}
+.aud .pair{display:flex;gap:10px 14px;align-items:center;flex:1 1 100%;flex-wrap:wrap}.aud .pair label{min-width:110px}
+.chk{display:flex;gap:8px;align-items:center;flex-basis:100%;cursor:pointer}.chk input{width:18px;height:18px;accent-color:var(--amber)}.btn.sm{padding:8px 14px;font-size:13px}
+@media (max-width:520px){.card{padding:22px 18px}}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+</style>
+
+<div id="stage">
+<canvas id="gl" aria-label="Vesper Reach game view"></canvas>
+<canvas id="hud" aria-hidden="true"></canvas>
+<div id="ui"><div class="card"><p class="eyebrow">Vesper Reach</p><h2>Building the ridge</h2><p class="dim">Generating terrain, sky, weather and light. This takes a moment.</p></div></div>
+</div>
+<script>/* If a script file fails to load or parse before boot, replace the loader card with a readable message. */
+window.__vrBootErr=function(m){var u=document.getElementById('ui');if(!u||window.__vrBooted)return;u.innerHTML='<div class="card"><p class="eyebrow">Vesper Reach</p><h2>Could not start</h2><p></p><p class="dim">Try reloading the page.</p></div>';u.querySelector('p:not(.eyebrow)').textContent=m};
+addEventListener('error',function(e){var t=e.target;if(t&&t.tagName==='SCRIPT')window.__vrBootErr('A game file did not load ('+t.getAttribute('src')+').');else if(!window.__vrBooted&&e.message)window.__vrBootErr('Start-up error: '+e.message)},true);</script>
+<script src="vr/core.js"></script>
+<script src="vr/gen.js"></script>
+<script src="vr/post.js"></script>
+<script src="vr/audio.js"></script>
+<script src="vr/ui.js"></script>
+<script src="vr/logic.js"></script>
+<script src="vr/world.js"></script>
+<script src="vr/creatures.js"></script>
+<script src="vr/render.js"></script>
+<script src="vr/hud.js"></script>
+<script src="vr/meta.js"></script>
+<script src="vr/main.js"></script>
