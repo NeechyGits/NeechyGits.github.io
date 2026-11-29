@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stick Parkour: support · Neech Media</title>
+<style>
+:root{--bg:#070a18;--ink:#eef1ff;--muted:#b9c0dc;--line:rgb(255 255 255/.14);--glass:rgb(14 19 40/.62);--accent:#8ef0d0;--accent-ink:#03140f;--violet:#b39dff;--glow:rgb(142 240 208/.22);--sky1:#1c7f6c;--sky2:#4b2a8f;--sky3:#1b3f8f;color-scheme:dark}
+@media (prefers-color-scheme:light){:root{--bg:#f4f0fb;--ink:#1b1f3a;--muted:#4a5175;--line:rgb(27 31 58/.16);--glass:rgb(255 255 255/.7);--accent:#0a6f5b;--accent-ink:#fff;--violet:#5b43c4;--glow:rgb(91 67 196/.2);--sky1:#ffd3bd;--sky2:#d7c8ff;--sky3:#c4e4ff;color-scheme:light}}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17.5px/1.58 -apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",system-ui,sans-serif;min-height:100vh}
+.sky{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+.sky i{position:absolute;width:70vmax;height:70vmax;border-radius:50%;filter:blur(90px);opacity:.5;animation:drift 40s ease-in-out infinite alternate}
+.sky i:nth-child(1){background:var(--sky1);top:-32vmax;left:-22vmax}
+.sky i:nth-child(2){background:var(--sky2);bottom:-36vmax;right:-26vmax;animation-duration:48s}
+.sky i:nth-child(3){background:var(--sky3);top:30vh;left:35vw;width:44vmax;height:44vmax;opacity:.28;animation-duration:56s}
+@keyframes drift{to{transform:translate(6vw,4vh) scale(1.08)}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.sky i{animation:none}}
+h1,h2,h3{margin:0;letter-spacing:-.02em;font-weight:800}
+a{color:var(--accent)}a:focus-visible,button:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--accent);outline-offset:4px;border-radius:6px}
+.wrap{max-width:72rem;margin:0 auto;padding:0 1.5rem}
+.brand{display:inline-flex;gap:.6rem;align-items:center;color:var(--ink);text-decoration:none;font-weight:800;font-size:1.05rem;padding:1.3rem 0}
+.dot{width:22px;height:22px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff 0 18%,var(--violet) 40%,var(--sky1) 100%);box-shadow:0 0 18px var(--glow)}
+.glass{background:var(--glass);border:1px solid var(--line);border-radius:26px;-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}
+ul.facts{list-style:none;padding:0;margin:1.3rem 0 0;display:flex;flex-wrap:wrap;gap:.5rem}
+ul.facts li{border:1px solid var(--line);border-radius:999px;padding:.28rem .8rem;font-size:.93rem;color:var(--muted)}
+ul.facts li.soon{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);font-weight:700}
+.lead{font-size:clamp(1.2rem,2.6vw,1.6rem);line-height:1.3;color:var(--accent);font-weight:600;margin:.8rem 0 0}
+.shotimg{display:block;max-width:100%;height:auto;border-radius:20px;box-shadow:0 0 0 1px var(--line),0 30px 80px -24px var(--glow),0 24px 50px -28px rgb(0 0 0/.6)}
+footer{color:var(--muted);font-size:.94rem}
+
+main{max-width:46rem;margin:0 auto 4rem;padding:2rem 2.2rem 2.4rem}
+main h1{font-size:clamp(1.8rem,5vw,2.4rem);line-height:1.15;margin:.2rem 0 1rem}
+main h2{font-size:1.25rem;margin:2rem 0 .4rem}main h3{font-size:1.05rem;margin:1.4rem 0 .3rem}
+main p,main li{color:var(--ink)}li{margin:.25rem 0}
+blockquote{margin:1rem 0;padding:.6rem 1rem;border-left:3px solid var(--line);color:var(--muted)}
+table{border-collapse:collapse;width:100%;margin:1rem 0;font-size:.95rem}th,td{border:1px solid var(--line);padding:.45rem .6rem;text-align:left;vertical-align:top}
+code{font-size:.92em;border:1px solid var(--line);border-radius:4px;padding:0 .25em}hr{border:0;border-top:1px solid var(--line);margin:2rem 0}
+.pagefoot{max-width:46rem;margin:0 auto;padding:0 2.2rem 3rem;color:var(--muted);font-size:.92rem}
+</style>
+</head>
+<body>
+<div class="sky" aria-hidden="true"><i></i><i></i><i></i></div>
+<div class="wrap"><span class="brand"><span class="dot" aria-hidden="true"></span>Neech Media</span></div>
+<main class="glass">
+<h1>Stick Parkour support</h1>
+<p>Stick Parkour is a small Mac game: eight stick figures race around the windows you already have open.</p>
+<h2>Requirements</h2>
+<p>macOS 14 or later on an Apple silicon Mac.</p>
+<h2>Common questions</h2>
+<p><strong>How do I play?</strong> A and D or the arrow keys run, hold Shift to sprint, tap W, the up arrow or Space to jump, and hold it near a wall to climb. Press E, or Space in the air, near a hang point to grab a swing; press again to let go.</p>
+<p><strong>I can't type in my other apps.</strong> The game takes the keyboard only while a race or the tutorial is running. Press Esc to pause and get your keyboard back.</p>
+<p><strong>Do I have to give it any permissions?</strong> No. Racing along window edges needs none. One optional extra is off by default: Screen Recording lets racers swing off letters in pages and images. You can turn it off again in System Settings › Privacy &amp; Security.</p>
+<p><strong>Does it read my screen or my text?</strong> Only the positions and sizes of things on screen are used, and the screen is looked at in memory for letter shapes only. Nothing is saved, logged or sent. The game makes no network connections.</p>
+<p><strong>Will it click or type in my apps?</strong> No. Mouse clicks pass through to your apps, except on the game's own buttons and panels.</p>
+<h2>Contact</h2>
+<p>Email <a href="mailto:support@neechmedia.com">support@neechmedia.com</a> with your Mac model, macOS version and what happened. We aim to reply within 3 business days.</p>
+<p><a href="../privacy/">Privacy policy</a></p>
+</main>
+<p class="pagefoot">Neech Media</p>
+</body>
+</html>
