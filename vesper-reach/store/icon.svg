@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-labelledby="t">
+  <title id="t">Vesper Reach</title>
+  <!-- Original icon, 25 Nov 2026: a scope reticle over the gorge at night, with the two relay lamps either side. -->
+  <defs>
+    <radialGradient id="sky" cx="50%" cy="35%" r="75%"><stop offset="0" stop-color="#2a2150"/><stop offset=".6" stop-color="#0c1226"/><stop offset="1" stop-color="#04060b"/></radialGradient>
+    <linearGradient id="rock" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b2f3c"/><stop offset="1" stop-color="#0b0d14"/></linearGradient>
+    <clipPath id="c"><rect width="512" height="512" rx="96"/></clipPath>
+  </defs>
+  <g clip-path="url(#c)">
+    <rect width="512" height="512" fill="url(#sky)"/>
+    <circle cx="352" cy="150" r="46" fill="#a07fd8" opacity=".85"/>
+    <ellipse cx="352" cy="150" rx="86" ry="18" fill="none" stroke="#c9b5f0" stroke-width="5" opacity=".6" transform="rotate(-14 352 150)"/>
+    <path d="M0 300 L70 286 L118 300 L150 330 L178 420 L196 512 L0 512 Z" fill="url(#rock)"/>
+    <path d="M512 290 L440 282 L392 298 L360 336 L330 430 L316 512 L512 512 Z" fill="url(#rock)"/>
+    <path d="M178 420 Q256 470 330 430 L316 512 L196 512 Z" fill="#05060a"/>
+    <circle cx="96" cy="276" r="9" fill="#ffb347"/><circle cx="96" cy="276" r="22" fill="#ffb347" opacity=".25"/>
+    <circle cx="420" cy="270" r="9" fill="#ffb347"/><circle cx="420" cy="270" r="22" fill="#ffb347" opacity=".25"/>
+    <circle cx="256" cy="300" r="128" fill="none" stroke="#dbe5f2" stroke-width="10"/>
+    <g stroke="#dbe5f2" stroke-width="6" stroke-linecap="round"><line x1="256" y1="180" x2="256" y2="270"/><line x1="256" y1="330" x2="256" y2="420"/><line x1="136" y1="300" x2="226" y2="300"/><line x1="286" y1="300" x2="376" y2="300"/></g>
+    <circle cx="256" cy="300" r="7" fill="#ff5a3c"/>
+    <path d="M246 352 l10 -14 l10 14 M240 368 l16 -20 l16 20" fill="none" stroke="#7fffe0" stroke-width="4" opacity=".9"/>
+  </g>
+</svg>
