@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vesper Reach: The Gorge</title>
+<meta name="description" content="Hold Relay Aster until dawn: a first-person sniper horror slice set on the rim of an alien gorge.">
+<link rel="icon" href="../store/icon.svg" type="image/svg+xml">
+<script type="importmap">{"imports":{"three":"./vendor/three/three.module.js","three/addons/":"./vendor/three/addons/"}}</script>
+<style>
+:root{--ink:#04060b;--line:#25364f;--text:#dbe5f2;--dim:#9aabc4;--amber:#ffb347;--steel:#7fd3ff;--red:#ff6b5e;color-scheme:dark}
+html,body{margin:0;height:100%;background:var(--ink);color:var(--text);font-family:'Chakra Petch',system-ui,-apple-system,sans-serif;overflow:hidden}
+#stage{position:fixed;inset:0}#stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:crosshair}
+#load,#menu{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:16px;background:radial-gradient(ellipse at center,rgba(3,5,10,.35),rgba(3,5,10,.85));z-index:5}
+.card{max-width:680px;width:100%;max-height:100%;overflow:auto;box-sizing:border-box;background:rgba(7,12,22,.88);border:1px solid var(--line);padding:28px 30px;backdrop-filter:blur(6px)}
+.eyebrow{font:12px/1.4 'Space Mono',ui-monospace,monospace;letter-spacing:.2em;text-transform:uppercase;color:var(--amber);margin:0 0 10px}
+h1{font-size:clamp(38px,8vw,68px);line-height:.95;letter-spacing:.05em;margin:0 0 14px;text-transform:uppercase}h1 span{color:var(--amber)}
+h2{font-size:clamp(24px,5vw,34px);margin:0 0 12px;text-transform:uppercase;letter-spacing:.04em}
+p{line-height:1.55;margin:0 0 14px;font-size:16px}.dim{color:var(--dim);font-size:13px}
+.keys{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:6px 18px;margin:0 0 16px;font-size:14px;color:var(--dim)}
+kbd{font:12px 'Space Mono',ui-monospace,monospace;border:1px solid var(--line);padding:1px 6px;color:var(--text);background:#0e1a2e;margin-right:6px;white-space:nowrap}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin:6px 0 12px}
+.btn{font:700 15px system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--ink);background:var(--amber);border:0;padding:13px 22px;cursor:pointer;text-decoration:none;display:inline-block}
+.btn.ghost{background:transparent;color:var(--amber);border:1px solid var(--amber)}.btn:focus-visible{outline:2px solid var(--steel);outline-offset:3px}
+.aud{border:1px solid var(--line);padding:10px 12px;margin:0 0 12px;display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center}.aud legend{font:12px 'Space Mono',monospace;letter-spacing:.15em;text-transform:uppercase;color:var(--amber);padding:0 6px}.aud label{font-size:14px;color:var(--text)}.aud input[type=range]{flex:1 1 180px;min-width:140px;accent-color:var(--amber);height:28px}.aud .dim{flex-basis:100%;margin:0}.btn.sm{padding:8px 14px;font-size:13px}
+.q{display:inline-flex;gap:8px;align-items:center;font-size:14px;color:var(--dim)}select{font:14px system-ui;background:#0e1a2e;color:var(--text);border:1px solid var(--line);padding:6px}
+.stats{display:flex;flex-wrap:wrap;gap:8px 22px;font:13px 'Space Mono',monospace;color:var(--dim);margin:0 0 14px}.stats b{color:var(--amber)}
+[hidden]{display:none!important}
+#hud{position:absolute;inset:0;pointer-events:none;z-index:3;font-family:'Space Mono',ui-monospace,monospace;text-shadow:0 1px 2px #000}
+#xh{position:absolute;left:50%;top:50%;width:4px;height:4px;margin:-2px;background:rgba(230,240,255,.85);border-radius:50%;box-shadow:0 0 0 1px rgba(0,0,0,.5)}
+#hit{position:absolute;left:50%;top:50%;width:26px;height:26px;margin:-13px;opacity:0;transition:opacity .08s}
+#hit.on{opacity:1}#hit::before,#hit::after{content:"";position:absolute;inset:0;background:linear-gradient(45deg,transparent 46%,#fff 46%,#fff 54%,transparent 54%),linear-gradient(-45deg,transparent 46%,#fff 46%,#fff 54%,transparent 54%);-webkit-mask:radial-gradient(circle,transparent 5px,#000 6px);mask:radial-gradient(circle,transparent 5px,#000 6px)}
+#hit.head::before{filter:drop-shadow(0 0 3px var(--amber)) sepia(1) saturate(6) hue-rotate(-10deg)}
+.panel{position:absolute;padding:8px 12px;background:rgba(4,8,14,.45);border-left:2px solid var(--line);font-size:13px;line-height:1.5;max-width:46vw}
+#tl{left:16px;top:14px}#tr{right:16px;top:14px;text-align:right;border-left:0;border-right:2px solid var(--line)}#bl{left:16px;bottom:16px;min-width:220px}#br{right:16px;bottom:16px;text-align:right;border-left:0;border-right:2px solid var(--amber)}
+#ammo{font-size:15px}#ammo b{font-size:30px;color:var(--amber)}#ammo i{color:var(--steel);font-style:normal;font-size:12px}
+.bar{height:5px;background:rgba(255,255,255,.12);margin:2px 0 6px;width:200px;max-width:40vw}.bar>div{height:100%;background:var(--steel)}#gen{background:#58ffa8}#breathbar{background:var(--steel)}
+#obj{color:var(--text);max-width:42vw}#clock{color:var(--amber);font-size:15px}
+#toast{position:absolute;left:50%;top:38%;transform:translateX(-50%);font:700 18px 'Space Mono',monospace;letter-spacing:.2em;color:var(--amber);opacity:0;transition:opacity .15s}
+#scope{position:absolute;inset:0;opacity:0;transition:opacity .06s;background:radial-gradient(circle at center,transparent 0,transparent calc(min(46vw,46vh) - 2px),#000 min(46vw,46vh))}
+#scope svg{position:absolute;left:50%;top:50%;width:min(92vw,92vh);height:min(92vw,92vh);transform:translate(-50%,-50%)}
+#breath{position:absolute;left:50%;bottom:14%;transform:translateX(-50%);text-align:center;opacity:0;font-size:12px;color:var(--dim)}#breath .bar{margin:4px auto}
+#out{position:absolute;left:8px;bottom:8px;z-index:9;max-width:70vw;max-height:60vh;overflow:auto;font:11px monospace;color:#7f7;background:rgba(0,0,0,.75);white-space:pre-wrap;margin:0}#out:empty{display:none}
+.lede{font-size:17px;color:var(--text)}
+.goal{border:1px solid var(--line);border-left:3px solid var(--amber);background:rgba(14,26,46,.6);padding:12px 16px;margin:0 0 16px}.goal ol{margin:0 0 8px;padding-left:22px;line-height:1.6}.goal p{margin:0}.goal .eyebrow{margin-bottom:6px}
+b.g{color:#58ffa8}b.a{color:var(--amber)}
+.notice{border:1px solid var(--amber);padding:8px 12px;color:var(--amber);font-size:14px}
+.chk{display:flex;gap:8px;align-items:center;font-size:14px;color:var(--text);flex-basis:100%;cursor:pointer}.chk input{width:18px;height:18px;accent-color:var(--amber)}
+.foot,.rec{margin-top:6px}.foot a{color:var(--steel)}.rec b{color:var(--amber)}
+.stats i{color:var(--steel);font-style:normal}
+#toast.warn{color:var(--red);font-size:16px;letter-spacing:.08em;max-width:80vw;text-align:center}
+#tut{position:absolute;left:50%;top:13%;transform:translateX(-50%);width:min(560px,86vw);box-sizing:border-box;padding:12px 16px;background:rgba(4,8,14,.78);border:1px solid var(--amber);font:15px/1.5 system-ui,sans-serif;text-shadow:none}
+#tutn{font:12px 'Space Mono',monospace;letter-spacing:.18em;text-transform:uppercase;color:var(--amber);margin-bottom:4px}#tut .dim{margin:6px 0 0}
+#brief{position:absolute;left:50%;top:18%;transform:translateX(-50%);width:min(620px,88vw);text-align:center;padding:12px 16px;background:rgba(4,8,14,.7);border-top:2px solid var(--amber);border-bottom:2px solid var(--amber);font:15px/1.5 system-ui,sans-serif;transition:opacity .3s}#brief b{color:var(--amber);letter-spacing:.12em;text-transform:uppercase;display:block;font:700 14px 'Space Mono',monospace}
+#lockhint{position:absolute;left:50%;bottom:24%;transform:translateX(-50%);padding:8px 14px;background:rgba(4,8,14,.8);border:1px solid var(--steel);color:var(--steel);font-size:14px}
+#mark{position:absolute;width:0;height:0;pointer-events:none}#mark::before{content:"";position:absolute;left:-11px;top:-11px;width:16px;height:16px;border:3px solid var(--amber);transform:rotate(45deg);box-shadow:0 0 6px rgba(0,0,0,.8)}
+#mark.off::before{border-width:0 4px 4px 0;transform:rotate(calc(var(--a,0rad) * -1 - 45deg))}
+#markd{position:absolute;left:-30px;top:14px;width:60px;text-align:center;font-size:12px;color:var(--amber)}
+@media (max-width:600px){.panel{font-size:11px}#ammo b{font-size:22px}}
+</style></head><body>
+<div id="stage">
+ <div id="hud" hidden>
+  <div id="xh"></div><div id="hit"></div><div id="toast"></div>
+  <div id="scope"><svg viewBox="-100 -100 200 200" aria-hidden="true"><g stroke="#000" stroke-width=".6" fill="none"><line x1="-100" y1="0" x2="-8" y2="0" stroke-width="1.6"/><line x1="8" y1="0" x2="100" y2="0" stroke-width="1.6"/><line x1="0" y1="-100" x2="0" y2="-8" stroke-width="1.6"/><line x1="0" y1="8" x2="0" y2="100" stroke-width="1.6"/><line x1="-8" y1="0" x2="8" y2="0"/><line x1="0" y1="-8" x2="0" y2="8"/>
+   <g fill="#000"><circle cx="-16" cy="0" r=".9"/><circle cx="-24" cy="0" r=".9"/><circle cx="-32" cy="0" r=".9"/><circle cx="16" cy="0" r=".9"/><circle cx="24" cy="0" r=".9"/><circle cx="32" cy="0" r=".9"/><circle cx="0" cy="16" r=".9"/><circle cx="0" cy="24" r=".9"/><circle cx="0" cy="32" r=".9"/></g></g><circle r=".7" fill="#ff5a3c"/></svg></div>
+  <div id="breath">Hold Shift to steady<div class="bar"><div id="breathbar"></div></div></div>
+  <div id="mark" hidden><div id="markd"></div></div>
+  <div id="tut" hidden role="status" aria-live="polite"><div id="tutn"></div><div id="tutt"></div><p class="dim">Press T to skip the tutorial.</p></div>
+  <div id="brief" hidden role="status"><b>Hold until dawn</b>Shoot skitters before they reach the top. Keep the generator running and cover Ines at Relay Birch.</div>
+  <div id="lockhint" hidden>Click the view to capture the mouse</div>
+  <div class="panel" id="tl"><div id="clock"></div><div id="obj"></div></div>
+  <div class="panel" id="tr"><div id="kills"></div><div id="torch" class="dim"></div></div>
+  <div class="panel" id="bl">Health<div class="bar"><div id="hp"></div></div>Generator<div class="bar"><div id="gen"></div></div>Relay Birch · Ines<div class="bar"><div id="birch" style="background:var(--amber)"></div></div></div>
+  <div class="panel" id="br"><div id="ammo"></div></div>
+ </div>
+ <div id="menu" hidden></div>
+ <div id="load"><div class="card"><p class="eyebrow">Vesper Reach · 3D</p><h2>Building the Hollow</h2><p class="dim" id="loadmsg">Loading…</p><noscript><p>This prototype needs JavaScript.</p></noscript></div></div>
+</div>
+<pre id="out"></pre>
+<script type="module" src="src/main.js"></script>
+<script>addEventListener('error',function(e){var l=document.getElementById('loadmsg');if(l)l.textContent='Could not start: '+(e.message||('a file failed to load'+(e.target&&e.target.src?' ('+e.target.src+')':e.target&&e.target.tagName?' ('+e.target.tagName+')':'')))+(e.filename?' at '+e.filename.split('/').pop()+':'+e.lineno:'')+'. Start it with the file "Launch Vesper Reach 3D.command" (it needs a local server), or open the 2D game (vesper-reach.html) instead.'},true)</script>
+</body></html>
