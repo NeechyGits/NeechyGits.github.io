@@ -1,0 +1,351 @@
+{
+ "textures": {
+  "cliff": {
+   "map": "tex/cliff_side_diff_1k.jpg",
+   "nor": "tex/cliff_side_nor_gl_1k.jpg",
+   "arm": "tex/cliff_side_arm_1k.jpg"
+  },
+  "ground": {
+   "map": "tex/rocky_terrain_02_diff_1k.jpg",
+   "nor": "tex/rocky_terrain_02_nor_gl_1k.jpg",
+   "arm": "tex/rocky_terrain_02_arm_1k.jpg"
+  },
+  "concrete": {
+   "map": "tex/concrete_floor_worn_001_diff_1k.jpg",
+   "nor": "tex/concrete_floor_worn_001_nor_gl_1k.jpg",
+   "arm": "tex/concrete_floor_worn_001_arm_1k.jpg"
+  },
+  "metal": {
+   "map": "tex/rusty_metal_02_diff_1k.jpg",
+   "nor": "tex/rusty_metal_02_nor_gl_1k.jpg",
+   "arm": "tex/rusty_metal_02_arm_1k.jpg"
+  },
+  "wood": {
+   "map": "tex/wood_planks_grey_diff_1k.jpg",
+   "nor": "tex/wood_planks_grey_nor_gl_1k.jpg",
+   "arm": "tex/wood_planks_grey_arm_1k.jpg"
+  }
+ },
+ "models": {
+  "cliff": {
+   "bin": "models/cliff.bin",
+   "parts": [
+    {
+     "v": 13236,
+     "i": 67515,
+     "n": false,
+     "off": 0,
+     "map": "tex/namaqualand_cliff_02_diff_1k.jpg",
+     "nor": "tex/namaqualand_cliff_02_nor_gl_1k.jpg",
+     "arm": "tex/namaqualand_cliff_02_arm_1k.jpg",
+     "alpha": false,
+     "double": true
+    }
+   ],
+   "min": [
+    -9.6647310256958,
+    -0.15984418988227844,
+    -4.353739261627197
+   ],
+   "max": [
+    10.540386199951172,
+    7.017191410064697,
+    2.1788127422332764
+   ],
+   "source": "namaqualand_cliff_02",
+   "srcTris": 194080,
+   "tris": 22505
+  },
+  "boulderA": {
+   "bin": "models/boulderA.bin",
+   "parts": [
+    {
+     "v": 3501,
+     "i": 15501,
+     "n": false,
+     "off": 0,
+     "map": "tex/boulder_01_diff_1k.jpg",
+     "nor": "tex/boulder_01_nor_gl_1k.jpg",
+     "arm": "tex/boulder_01_arm_1k.jpg",
+     "alpha": false,
+     "double": true
+    }
+   ],
+   "min": [
+    -0.7409098744392395,
+    -0.07364296913146973,
+    -0.9292470216751099
+   ],
+   "max": [
+    0.5108399391174316,
+    0.9235851168632507,
+    0.8818937540054321
+   ],
+   "source": "boulder_01",
+   "srcTris": 66122,
+   "tris": 5167
+  },
+  "boulderB": {
+   "bin": "models/boulderB.bin",
+   "parts": [
+    {
+     "v": 3641,
+     "i": 16809,
+     "n": false,
+     "off": 0,
+     "map": "tex/namaqualand_boulder_02_diff_1k.jpg",
+     "nor": "tex/namaqualand_boulder_02_nor_gl_1k.jpg",
+     "arm": "tex/namaqualand_boulder_02_arm_1k.jpg",
+     "alpha": false,
+     "double": true
+    }
+   ],
+   "min": [
+    -1.180593729019165,
+    -0.05028972029685974,
+    -0.6043329238891602
+   ],
+   "max": [
+    1.3269357681274414,
+    0.8175263404846191,
+    0.6213747262954712
+   ],
+   "source": "namaqualand_boulder_02",
+   "srcTris": 97964,
+   "tris": 5603
+  },
+  "crateA": {
+   "bin": "models/crateA.bin",
+   "parts": [
+    {
+     "v": 17176,
+     "i": 68958,
+     "n": true,
+     "off": 0,
+     "map": "tex/wooden_military_crate_diff_1k.jpg",
+     "nor": "tex/wooden_military_crate_nor_gl_1k.jpg",
+     "arm": "tex/wooden_military_crate_arm_1k.jpg",
+     "alpha": false,
+     "double": true
+    }
+   ],
+   "min": [
+    -0.6210327744483948,
+    0.0,
+    -0.25988930463790894
+   ],
+   "max": [
+    0.6210327744483948,
+    0.4648151993751526,
+    0.25988930463790894
+   ],
+   "source": "wooden_military_crate",
+   "srcTris": 22986,
+   "tris": 22986
+  },
+  "crateB": {
+   "bin": "models/crateB.bin",
+   "parts": [
+    {
+     "v": 16634,
+     "i": 62856,
+     "n": true,
+     "off": 0,
+     "map": "tex/old_military_crate_diff_1k.jpg",
+     "nor": "tex/old_military_crate_nor_gl_1k.jpg",
+     "arm": "tex/old_military_crate_arm_1k.jpg",
+     "alpha": false,
+     "double": true
+    }
+   ],
+   "min": [
+    -0.9130357503890991,
+    -1.4290213584899902e-05,
+    -0.6670934557914734
+   ],
+   "max": [
+    0.9023499488830566,
+    0.3009185492992401,
+    0.30862098932266235
+   ],
+   "source": "old_military_crate",
+   "srcTris": 20952,
+   "tris": 20952
+  },
+  "ammo": {
+   "bin": "models/ammo.bin",
+   "parts": [
+    {
+     "v": 3978,
+     "i": 13146,
+     "n": true,
+     "off": 0,
+     "map": "tex/ammo_box_diff_1k.jpg",
+     "nor": "tex/ammo_box_nor_gl_1k.jpg",
+     "arm": "tex/ammo_box_arm_1k.jpg",
+     "alpha": false,
+     "double": true
+    }
+   ],
+   "min": [
+    -0.0432816818356514,
+    0.0,
+    -0.12876272201538086
+   ],
+   "max": [
+    0.04328175634145737,
+    0.17747706174850464,
+    0.12911562621593475
+   ],
+   "source": "ammo_box",
+   "srcTris": 4382,
+   "tris": 4382
+  },
+  "barrel": {
+   "bin": "models/barrel.bin",
+   "parts": [
+    {
+     "v": 1126,
+     "i": 4419,
+     "n": true,
+     "off": 0,
+     "map": "tex/barrel_03_diff_1k.jpg",
+     "nor": "tex/barrel_03_nor_gl_1k.jpg",
+     "arm": "tex/barrel_03_arm_1k.jpg",
+     "alpha": false,
+     "double": true
+    }
+   ],
+   "min": [
+    -0.31697171926498413,
+    -1.1793932941372987e-07,
+    -0.31929945945739746
+   ],
+   "max": [
+    0.3169717788696289,
+    0.9304735064506531,
+    0.3193000555038452
+   ],
+   "source": "barrel_03",
+   "srcTris": 1473,
+   "tris": 1473
+  },
+  "barrier": {
+   "bin": "models/barrier.bin",
+   "parts": [
+    {
+     "v": 4156,
+     "i": 23118,
+     "n": false,
+     "off": 0,
+     "map": "tex/concrete_road_barrier_diff_1k.jpg",
+     "nor": "tex/concrete_road_barrier_nor_gl_1k.jpg",
+     "arm": "tex/concrete_road_barrier_arm_1k.jpg",
+     "alpha": false,
+     "double": true
+    }
+   ],
+   "min": [
+    -0.774281919002533,
+    -0.008191240951418877,
+    -0.2889440953731537
+   ],
+   "max": [
+    0.7701689004898071,
+    0.8226187229156494,
+    0.3410595953464508
+   ],
+   "source": "concrete_road_barrier",
+   "srcTris": 60928,
+   "tris": 7706
+  },
+  "jerry": {
+   "bin": "models/jerry.bin",
+   "parts": [
+    {
+     "v": 6736,
+     "i": 28908,
+     "n": true,
+     "off": 0,
+     "map": "tex/metal_jerrycan_green_diff_1k.jpg",
+     "nor": "tex/metal_jerrycan_green_nor_gl_1k.jpg",
+     "arm": "tex/metal_jerrycan_green_arm_1k.jpg",
+     "alpha": false,
+     "double": true
+    }
+   ],
+   "min": [
+    -0.18807363510131836,
+    0.0,
+    -0.08543366193771362
+   ],
+   "max": [
+    0.17236989736557007,
+    0.49989572167396545,
+    0.08543366193771362
+   ],
+   "source": "metal_jerrycan_green",
+   "srcTris": 9636,
+   "tris": 9636
+  },
+  "fern": {
+   "bin": "models/fern.bin",
+   "parts": [
+    {
+     "v": 4337,
+     "i": 18696,
+     "n": true,
+     "off": 0,
+     "map": "tex/fern_02_diff_1k.jpg",
+     "nor": "tex/fern_02_nor_gl_1k.jpg",
+     "arm": "tex/fern_02_arm_1k.jpg",
+     "alpha": true,
+     "double": true
+    }
+   ],
+   "min": [
+    -0.5281425714492798,
+    -0.030510280281305313,
+    -0.421874463558197
+   ],
+   "max": [
+    1.4443871974945068,
+    0.39718443155288696,
+    1.3021531105041504
+   ],
+   "source": "fern_02",
+   "srcTris": 6232,
+   "tris": 6232
+  },
+  "tree": {
+   "bin": "models/tree.bin",
+   "parts": [
+    {
+     "v": 4656,
+     "i": 26256,
+     "n": false,
+     "off": 0,
+     "map": "tex/dead_tree_trunk_diff_1k.jpg",
+     "nor": "tex/dead_tree_trunk_nor_gl_1k.jpg",
+     "arm": "tex/dead_tree_trunk_arm_1k.jpg",
+     "alpha": false,
+     "double": true
+    }
+   ],
+   "min": [
+    -1.537999153137207,
+    -0.027588726952672005,
+    -0.17080287635326385
+   ],
+   "max": [
+    1.5119144916534424,
+    0.25145262479782104,
+    0.10633829236030579
+   ],
+   "source": "dead_tree_trunk",
+   "srcTris": 101802,
+   "tris": 8752
+  }
+ },
+ "hdri": "env/qwantani_night_puresky_1k.hdr"
+}
